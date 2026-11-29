@@ -81,6 +81,12 @@
   padding: clamp(22px, 2.3vw, 42px);
   border-left: 1px solid var(--border);
   background: var(--bg);
+  animation: panel-arrive 500ms 80ms ease both;
+}
+
+@keyframes panel-arrive {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .loginContent {
@@ -100,11 +106,20 @@
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   margin: 0 0 32px;
   color: var(--text);
   font-size: 13px;
   font-weight: 750;
   letter-spacing: 0.1em;
+}
+
+.brandLogo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .brandMark {
@@ -139,7 +154,7 @@
 
 .label {
   margin-bottom: 7px;
-  color: #c4ccd4;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 550;
 }
@@ -155,7 +170,7 @@
   color: var(--text);
   font-size: 13px;
   outline: none;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .input::placeholder {
@@ -282,4 +297,8 @@
   .brand {
     margin-bottom: 20px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loginPanel { animation: none; }
 }

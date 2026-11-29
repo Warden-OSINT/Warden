@@ -106,7 +106,10 @@ export default function LoginPage() {
             <ThemeToggle />
           </div>
           <div className={styles.loginHeading}>
-            <p className={styles.brand}>WARDEN <span className={styles.brandMark}>/</span> OSINT</p>
+            <p className={styles.brand}>
+              <Image src="/pulpoLogoMark.png" alt="" width={40} height={40} className={styles.brandLogo} priority />
+              WARDEN <span className={styles.brandMark}>/</span> OSINT
+            </p>
             <h1 id="login-heading" className={styles.title}>Iniciar sesión</h1>
             <p className={styles.intro}>Ingresa tus credenciales para acceder al espacio de trabajo.</p>
           </div>
