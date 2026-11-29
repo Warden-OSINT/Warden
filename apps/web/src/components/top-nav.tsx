@@ -33,9 +33,8 @@ export function TopNav() {
   return (
     <nav className={styles.nav}>
       <Link href="/" className={styles.brand}>
-        {/* El PNG trae mucho margen alrededor del dibujo: el recorte lo ajusta al alto de la barra. */}
         <span className={styles.logoCrop} aria-hidden>
-          <Image src="/logoWarden.png" alt="" width={48} height={48} className={styles.logo} priority />
+          <Image src="/pulpoLogoMark.png" alt="" width={40} height={40} className={styles.logo} priority />
         </span>
         Warden
       </Link>
