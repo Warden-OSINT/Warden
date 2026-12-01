@@ -1,7 +1,7 @@
 'use server';
 
 // Acciones del dashboard. Todas usan la sesión del usuario: RLS decide quién puede qué
-// (miembros registran empresa/activos y piden escaneos; solo admin habilita fuentes).
+// (miembros confirman activos y piden escaneos; solo admin registra empresa/activos y habilita fuentes).
 
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
@@ -33,7 +33,9 @@ export async function registerCompany(_prev: ActionResult, formData: FormData): 
   // transacción: si algo falla, no queda una empresa sin su dominio.
   const { error } = await supabase.rpc('register_company', { p_name: name, p_domain: domain });
   if (error) {
-    return { error: error.code === '23505' ? 'Ese dominio ya está registrado' : permissionMessage(error) };
+    if (error.code === '23505') return { error: 'Ese dominio ya está registrado' };
+    if (error.code === '42501') return { error: 'Solo un administrador puede registrar la empresa' };
+    return { error: error.message };
   }
 
   revalidatePath('/');
@@ -93,8 +95,8 @@ const ASSET_EXAMPLES: Record<keyof typeof ASSET_PATTERNS, string> = {
 };
 
 /**
- * Registra un activo a mano. Lo declara un analista, así que entra confirmado (como el
- * dominio principal) y el siguiente escaneo ya lo incluye.
+ * Registra un activo a mano. Solo admin (política "admins insert" de assets). Lo declara una
+ * persona, así que entra confirmado (como el dominio principal) y el siguiente escaneo ya lo incluye.
  */
 export async function addAsset(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
   const type = String(formData.get('type') ?? '');
@@ -127,7 +129,11 @@ export async function addAsset(_prev: ActionResult, formData: FormData): Promise
     attribution_status: 'confirmed',
     confirmed_by: user.id,
   });
-  if (error) return { error: error.code === '23505' ? 'Ese activo ya está registrado' : permissionMessage(error) };
+  if (error) {
+    if (error.code === '23505') return { error: 'Ese activo ya está registrado' };
+    if (error.code === '42501') return { error: 'Solo un administrador puede agregar activos' };
+    return { error: error.message };
+  }
 
   revalidatePath('/');
   revalidatePath('/assets');
