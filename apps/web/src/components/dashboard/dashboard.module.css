@@ -747,7 +747,7 @@
 
 .table td {
   padding: 11px 10px;
-  border-bottom-color: rgb(48 54 61 / 0.72);
+  border-bottom-color: color-mix(in srgb, var(--border) 72%, transparent);
 }
 
 .table tbody tr:hover td {

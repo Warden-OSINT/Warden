@@ -25,18 +25,19 @@
 }
 
 .logoCrop {
-  display: block;
+  display: grid;
+  place-items: center;
   flex: 0 0 auto;
-  width: 34px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   overflow: hidden;
 }
 
 .logo {
   display: block;
-  width: 42px;
-  height: 42px;
-  margin: -5px 0 0 -4px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .tabs {
