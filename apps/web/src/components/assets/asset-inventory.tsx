@@ -44,7 +44,7 @@ const STATUSES = Object.keys(STATUS_LABELS) as AttributionStatus[];
 // Los pendientes van primero: solo los confirmados se escanean (ver run-scan.ts).
 const STATUS_ORDER: Record<AttributionStatus, number> = { pending: 0, confirmed: 1, discarded: 2 };
 
-export function AssetInventory({ assets }: { assets: AssetDetail[] }) {
+export function AssetInventory({ assets, isAdmin }: { assets: AssetDetail[]; isAdmin: boolean }) {
   const [status, setStatus] = useState<AttributionStatus | ''>(
     assets.some((a) => a.status === 'pending') ? 'pending' : '',
   );
@@ -103,7 +103,7 @@ export function AssetInventory({ assets }: { assets: AssetDetail[] }) {
         />
       </div>
 
-      <AddAssetForm />
+      {isAdmin && <AddAssetForm />}
 
       <section className={styles.card}>
         <header className={styles.cardHeader}>

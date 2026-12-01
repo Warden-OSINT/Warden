@@ -23,8 +23,8 @@ Warden es un proyecto universitario desarrollado para **una empresa real que lo 
 
 | Rol | Puede |
 |---|---|
-| `analyst` | Leer todo lo operativo, registrar empresas y activos, clasificar (triage) hallazgos, solicitar escaneos. |
-| `admin` | Todo lo anterior + configurar fuentes, pesos del KRI, programación, alertas y usuarios. |
+| `analyst` | Leer todo lo operativo, confirmar o descartar activos descubiertos, clasificar (triage) hallazgos, solicitar escaneos. |
+| `admin` | Todo lo anterior + registrar la empresa y agregar activos a mano, configurar fuentes, pesos del KRI, programación, alertas y usuarios. |
 
 Los usuarios nuevos se crean con `is_active = false`; un admin los activa en `public.profiles`. Toda cuenta debe inscribir un autenticador TOTP: sin sesión AAL2, `is_member()`/`is_admin()` devuelven `false`.
 
@@ -59,7 +59,7 @@ Estos valores deben coincidir en tres lugares: `packages/shared/src/index.ts`, l
 | Análisis de correo / credenciales en brechas | 🟡 `@warden/risk-analysis` y adaptadores DNS/HIBP implementados; aún fuera de `runScan` y del catálogo productivo (ver `docs/risk-analysis.md`) |
 | Página Escaneos (`/scans`) | ✅ Historial con estado, KRI y resultado por fuente (`lib/scan-history.ts`) |
 | Página Hallazgos (`/findings`) | ✅ Filtros, evidencia y triage (`triageFinding`; motivo obligatorio para falso positivo / riesgo aceptado). Oculta por defecto los hallazgos de activos fuera de alcance (descartados o manuales sin confirmar) |
-| Página Activos (`/assets`) | ✅ Inventario con filtros, conteo de hallazgos abiertos, alta manual (entra confirmada) y confirmación/descarte individual o masivo (`lib/assets.ts`, `setAssetsStatus`, `addAsset`) |
+| Página Activos (`/assets`) | ✅ Inventario con filtros, conteo de hallazgos abiertos, alta manual solo para admin (entra confirmada; RLS `admins insert`) y confirmación/descarte individual o masivo (`lib/assets.ts`, `setAssetsStatus`, `addAsset`) |
 | Página Reportes (`/reports`) | ✅ Un reporte por escaneo calificado (`lib/reports.ts`): KRI, notas por dominio, cobertura, fuentes, hallazgos abiertos y alertas; imprimible/PDF desde el navegador. Resumen ejecutivo con IA (estado, riesgos, recomendaciones y botón Regenerar) |
 | Configuración (`/settings`) | ✅ Usuarios, **Pesos del KRI** (crear y activar versiones; `lib/scoring-settings.ts`), **Programación de escaneos** (frecuencia, próxima ejecución en hora CST y pausa; `lib/schedule-settings.ts`, `saveSchedule`) **Alertas** (umbral, destinatarios e historial) y **Splunk (SIEM)** (estado de envíos y reintento; `lib/siem.ts`). Editar requiere admin |
 | Alertas | ✅ El worker registra `grade_drop` / `threshold_crossed` tras calificar (`pipeline/alerts.ts`, canal `in_app`) y, si hay destinatarios, un envío en `integration_outbox` (`destination = 'email'`) que manda por SMTP con reintentos (`pipeline/notify.ts`, `mailer.ts`). Sin `SMTP_HOST` quedan pendientes. Webhook pendiente |

@@ -5,8 +5,18 @@ import { registerCompany, type ActionResult } from '@/app/(dashboard)/actions';
 import styles from './dashboard.module.css';
 
 // Primer uso: Warden evalúa a una sola empresa, así que el dashboard pide registrarla.
-export function CompanySetup() {
+// Solo un admin la registra (RLS de companies y assets); un analista ve un aviso.
+export function CompanySetup({ isAdmin }: { isAdmin: boolean }) {
   const [state, formAction, pending] = useActionState<ActionResult, FormData>(registerCompany, {});
+
+  if (!isAdmin) {
+    return (
+      <section className={`${styles.card} ${styles.setup}`}>
+        <h1 className={styles.pageTitle}>Aún no hay empresa registrada</h1>
+        <p className={styles.subtitle}>Pide a un administrador que registre la empresa a evaluar y su dominio principal.</p>
+      </section>
+    );
+  }
 
   return (
     <section className={`${styles.card} ${styles.setup}`}>
