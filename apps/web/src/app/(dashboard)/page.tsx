@@ -23,7 +23,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
   const state = await loadDashboard();
-  if (state.kind === 'no-company') return <CompanySetup />;
+  if (state.kind === 'no-company') return <CompanySetup isAdmin={state.isAdmin} />;
 
   const { company, domains, assets, recentFindings, trend, exposure, email, reputation, sources, lastScan, isAdmin, mode, latestAlert } =
     state.data;

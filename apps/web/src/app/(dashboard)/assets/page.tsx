@@ -29,7 +29,7 @@ export default async function AssetsPage() {
           {state.company.name} · {state.company.primaryDomain} · dominios, subdominios, IPs y ASN que Warden evalúa
         </p>
       </div>
-      <AssetInventory assets={state.assets} />
+      <AssetInventory assets={state.assets} isAdmin={state.isAdmin} />
     </div>
   );
 }
