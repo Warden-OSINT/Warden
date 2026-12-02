@@ -8,12 +8,12 @@ export interface AlertDecision {
 
 /**
  * Regla pura: como mucho una alerta por escaneo.
- * - threshold_crossed: la nota queda peor que el umbral y antes no lo estaba (o es el primer
- *   puntaje). Solo al cruzarlo, para no repetir la alerta en cada escaneo.
- * - grade_drop: la nota baja respecto al escaneo calificado anterior.
+ * - threshold_crossed: la nota queda peor que el umbral. Se repite en cada escaneo mientras siga
+ *   por debajo (decisión del equipo): así el umbral avisa aunque ya estuviera por debajo al configurarlo.
+ * - grade_drop: la nota baja respecto al escaneo calificado anterior (sin umbral o por encima de él).
  */
 export function decideAlert(previous: Grade | null, next: Grade, threshold: Grade | null): AlertDecision | null {
-  if (threshold && isWorseGrade(next, threshold) && (!previous || !isWorseGrade(previous, threshold))) {
+  if (threshold && isWorseGrade(next, threshold)) {
     return { type: 'threshold_crossed', previousGrade: previous };
   }
   if (previous && isWorseGrade(next, previous)) return { type: 'grade_drop', previousGrade: previous };
@@ -38,7 +38,7 @@ export function emailRecipients(value: unknown): string[] {
  */
 export interface RaisedAlert extends AlertDecision {
   alertId: string;
-  /** Umbral vigente solo si la alerta es por cruzarlo. */
+  /** Umbral vigente solo si la alerta es por quedar debajo de él. */
   thresholdGrade: Grade | null;
 }
 

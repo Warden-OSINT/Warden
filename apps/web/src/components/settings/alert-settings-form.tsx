@@ -14,7 +14,7 @@ export function AlertSettingsForm({ settings }: { settings: AlertSettings }) {
         <div>
           <h2 className={styles.cardTitle}>Reglas de alerta</h2>
           <p className={styles.cardHint}>
-            Siempre se alerta cuando la nota global baja. Con umbral, también al quedar por debajo de él.
+            Se alerta cuando la nota global baja de letra. Con umbral, además en cada escaneo cuya nota quede por debajo de él.
           </p>
         </div>
       </header>
