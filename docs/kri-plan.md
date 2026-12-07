@@ -57,7 +57,8 @@ parcial). El dashboard, Escaneos y Reportes muestran el KRI; la tendencia usa un
 Hecho:
 
 - [x] **Alertas**: tras calificar, el worker registra `grade_drop` o `threshold_crossed`
-      (`pipeline/alerts.ts`, canal `in_app`). Se ven en el dashboard, en Reportes y en
+      (`pipeline/alerts.ts`, canal `in_app`; la de umbral se repite en cada escaneo mientras la
+      nota siga debajo). Se ven en el dashboard, en Reportes y en
       Configuración → Alertas.
 - [x] **Página Reportes**: un reporte por escaneo calificado, imprimible, con explorador
       interactivo de hallazgos por dominio.
